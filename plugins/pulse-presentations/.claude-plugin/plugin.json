@@ -1,0 +1,8 @@
+{
+  "name": "pulse-presentations",
+  "version": "1.0.0",
+  "description": "Converts a PowerPoint deck into the Pulse 11905 design, right-to-left and fully editable.",
+  "author": {
+    "name": "Haviv Biton"
+  }
+}

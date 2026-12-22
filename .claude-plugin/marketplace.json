@@ -1,0 +1,19 @@
+{
+  "name": "pulse-11905",
+  "description": "Claude skills for FRC Team 11905 Pulse",
+  "owner": {
+    "name": "Pulse 11905"
+  },
+  "plugins": [
+    {
+      "name": "pulse-meeting-summary",
+      "source": "./plugins/pulse-meeting-summary",
+      "description": "Turns rough meeting notes into a branded Hebrew Google Doc summary for Pulse 11905."
+    },
+    {
+      "name": "pulse-presentations",
+      "source": "./plugins/pulse-presentations",
+      "description": "Converts a PowerPoint deck into the Pulse 11905 design, right-to-left and fully editable."
+    }
+  ]
+}
