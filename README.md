@@ -1,6 +1,6 @@
 # Pulse 11905 skills
 
-A private Claude plugin marketplace for the mentors of FRC Team 11905 Pulse.
+A Claude plugin marketplace for the mentors of FRC Team 11905 Pulse.
 
 | Plugin | What it does |
 |---|---|
@@ -8,8 +8,6 @@ A private Claude plugin marketplace for the mentors of FRC Team 11905 Pulse.
 | `pulse-presentations` | Converts a `.pptx` deck into the Pulse design. |
 
 ## Install
-
-You need read access to this repository on GitHub.
 
 **Claude (web or desktop):** Customize > Plugins > Add > Add marketplace > Add from a repository, then enter `Pulse-11905/pulse-skills` and add the plugins you want.
 
@@ -41,5 +39,5 @@ When you change an existing skill, raise `version` in its `plugin.json`. Otherwi
 
 ## Rules
 
-- No passwords, API keys, or personal details of students or parents.
+- This repository is public. No passwords, API keys, private links, or personal details of students, parents or mentors.
 - Review skills from outside the team before adding them, scripts included.

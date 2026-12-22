@@ -1,6 +1,6 @@
 {
   "name": "pulse-meeting-summary",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turns rough meeting notes into a branded Hebrew Google Doc summary for Pulse 11905.",
   "author": {
     "name": "Kfir Levy"

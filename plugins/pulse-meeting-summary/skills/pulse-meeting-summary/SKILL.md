@@ -9,10 +9,7 @@ Produce a Hebrew, right-to-left Google Doc in the Pulse format from rough notes,
 
 ## Resources
 
-- Template doc ID: `19vHHPhmQJIaXpvwuSxJYuEXKnWL3W85uRPP_Gg59RlI`. Copy it; never edit it.
-- `assets/template.docx`: the same template as a file, for users who cannot open the Drive one.
-- Drive folder for summaries: `12JoPGw3Vxo80UtSJ83q21xgBvgKIaI_m`
-- Finished examples, for structure only: `17YpX1ruKACKYFyqzZIP80m5qfAC_76U0bUXgVif_TsQ` (short), `1-gHyUriMHv3oJ2kl8clvkVU2TY8K1kviTQhOgrc2ORE` (long, with calendar). Their AMIT logo is the old black one; the template's brown one is correct.
+- `assets/template.docx`: the template, with the Pulse logo on the right and the AMIT logo on the left, both in Pulse brown (#503322). Google Docs converts it with the styling intact. Never edit this file.
 
 Requires the Google Drive and Google Docs connectors. If they are missing, say so and give the content in chat using the same structure.
 
@@ -38,10 +35,10 @@ Requires the Google Drive and Google Docs connectors. If they are missing, say s
 
 ## 2. Create the doc
 
-1. Copy the template with the Drive `copy_file` tool into the folder above. Title: `פגישת קבוצה D.M` or `פגישת מנטורים D.M`.
-   - If the template cannot be opened, upload `assets/template.docx` with the Drive `create_file` tool (it converts to a Google Doc) and continue the same way.
-   - If the folder is not writable, create the doc in the user's own Drive and say where it is.
-2. Read the copy with the Docs `read_doc` tool to get the current indexes. The result is large, so save it to a file and extract the start and end index of each heading and table.
+1. Upload `assets/template.docx` with the Drive `create_file` tool, content type `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, leaving conversion to Google format on. This creates a new Google Doc.
+   - Title: `פגישת קבוצה D.M` or `פגישת מנטורים D.M`.
+   - Folder: search Drive for earlier docs titled `פגישת מנטורים` or `פגישת קבוצה` from Pulse and use their folder. If there are none or it is not writable, use the user's My Drive and say so.
+2. Read the new doc with the Docs `read_doc` tool to get the current indexes. The result is large, so save it to a file and extract the start and end index of each heading and table.
 3. Edit with `update_doc`. Make all index-based edits first, working from the **bottom of the document to the top** so earlier indexes stay valid:
    - **Unused section:** `deleteContentRange` from the start of its heading to the end of its table. Never delete only the newline before a table; the API rejects it.
    - **Extra task rows:** each table has a header and one placeholder row. For each extra task, call `insertTableRow` with `rowIndex: 1`, `insertBelow: true`. If the table's original end index was E, the cells of new row k (counting from 0) are at `E+1+7k`, `E+3+7k` and `E+5+7k` for task, owner and due date. Insert text from the highest index to the lowest. New rows inherit the styling.
@@ -58,7 +55,7 @@ Requires the Google Drive and Google Docs connectors. If they are missing, say s
 
 ## 3. Optional calendar
 
-Add a week-by-week calendar only when asked. Title it "לוח זמנים עד [event]", with columns שבוע, ראשון to שבת. Put only confirmed dates in it and ask about missing ones. Follow the long example.
+Add a week-by-week calendar only when asked. Title it "לוח זמנים עד [event]", with columns שבוע, ראשון to שבת. Put only confirmed dates in it and ask about missing ones. Style it like the task tables: one row per week, the date in bold at the top of each cell, milestones filled with #F7E6A9.
 
 ## 4. Check
 
